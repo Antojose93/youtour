@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartagena Tours | Experiencias e Islas</title>
+
+  <!-- Vue 3 CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+<div id="app">
+
+  <!-- ==================== NAVEGACIÓN ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <button @click="irInicio"
+              class="flex items-center gap-2 text-2xl font-bold tracking-tight text-emerald-800">
+        <i class="fa-solid fa-compass text-amber-500"></i>
+        <span>Cartagena<span class="text-amber-500">Tours</span></span>
+      </button>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <button @click="irInicio"
+                class="font-medium text-slate-700 hover:text-emerald-700 transition">
+          Inicio
+        </button>
+
+        <div class="relative"
+             @mouseenter="isDropdownOpen = true"
+             @mouseleave="isDropdownOpen = false">
+
+          <button class="flex items-center gap-2 font-medium text-slate-700 hover:text-emerald-700 transition py-2">
+            <span>Tours en Cartagena</span>
+            <i class="fa-solid fa-chevron-down text-xs"
+               :class="{ 'rotate-180': isDropdownOpen }"></i>
+          </button>
+
+          <div v-show="isDropdownOpen"
+               class="absolute top-full left-0 w-60 bg-white rounded-xl shadow-xl border border-slate-100 py-3 z-50">
+
+            <button v-for="cat in categorias"
+                    :key="cat.id"
+                    @click="filtrarCategoria(cat.id)"
+                    class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition text-left">
+              <i :class="cat.icono" class="text-amber-500 w-4"></i>
+              <span>{{ cat.nombre }}</span>
+            </button>
+          </div>
+        </div>
+
+        <button @click="irContacto"
+                class="font-medium text-slate-700 hover:text-emerald-700 transition">
+          Contacto
+        </button>
+      </div>
+
+      <a :href="generarLinkWhatsapp('asesoría general')"
+         target="_blank"
+         class="hidden md:flex bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-5 py-2.5 rounded-full shadow-md shadow-emerald-600/20 transition items-center gap-2">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span>Hablar con Asesor</span>
+      </a>
+
+      <button @click="isMobileMenuOpen = !isMobileMenuOpen"
+              class="md:hidden text-slate-700 text-xl p-2">
+        <i :class="isMobileMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+      </button>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div v-show="isMobileMenuOpen"
+         class="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+
+      <button @click="irInicio"
+              class="block py-2 font-medium text-slate-700">
+        Inicio
+      </button>
+
+      <div class="font-medium text-slate-900 pt-2 border-t border-slate-100">
+        Tours por Categoría:
+      </div>
+
+      <button v-for="cat in categorias"
+              :key="cat.id"
+              @click="filtrarCategoria(cat.id)"
+              class="w-full flex items-center gap-3 py-2 pl-4 text-sm text-slate-600 hover:text-emerald-700 text-left">
+        <i :class="cat.icono" class="text-amber-500 w-4"></i>
+        <span>{{ cat.nombre }}</span>
+      </button>
+
+      <button @click="irContacto"
+              class="block py-2 font-medium text-slate-700">
+        Contacto
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VISTA: DETALLE DEL TOUR
+       Se muestra en el mismo archivo, simulando una nueva vista.
+       ========================================================= -->
+  <main v-if="vistaActual === 'detalle' && tourSeleccionado">
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <button @click="volverTours"
+              class="inline-flex items-center gap-2 text-slate-600 hover:text-emerald-700 font-medium mb-6">
+        <i class="fa-solid fa-arrow-left"></i>
+        Volver a todos los tours
+      </button>
+
+      <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+
+          <!-- Imagen -->
+          <div class="relative min-h-[320px] lg:min-h-[600px]">
+            <img :src="tourSeleccionado.imagen"
+                 :alt="tourSeleccionado.titulo"
+                 class="absolute inset-0 w-full h-full object-cover">
+
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
+
+            <span class="absolute top-5 left-5 bg-slate-900/80 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-full">
+              {{ obtenerNombreCategoria(tourSeleccionado.categoriaId) }}
+            </span>
+
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <p class="text-sm font-medium text-amber-300 mb-1">
+                Experiencia Cartagena
+              </p>
+              <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">
+                {{ tourSeleccionado.titulo }}
+              </h1>
+            </div>
+          </div>
+
+          <!-- Información -->
+          <div class="p-6 md:p-10 lg:p-12">
+
+            <div class="mb-8">
+              <h2 class="text-2xl font-bold text-slate-900 mb-3">
+                Sobre este tour
+              </h2>
+
+              <p class="text-slate-600 leading-relaxed">
+                {{ tourSeleccionado.descripcion }}
+              </p>
+            </div>
+
+            <!-- Datos rápidos -->
+            <div class="grid grid-cols-2 gap-3 mb-8">
+              <div class="bg-slate-50 rounded-2xl p-4">
+                <i class="fa-regular fa-clock text-emerald-600 mb-2"></i>
+                <span class="block text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                  Duración
+                </span>
+                <span class="font-bold text-slate-800">
+                  {{ tourSeleccionado.duracion }}
+                </span>
+              </div>
+
+              <div class="bg-slate-50 rounded-2xl p-4">
+                <i class="fa-solid fa-location-dot text-emerald-600 mb-2"></i>
+                <span class="block text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                  Salida
+                </span>
+                <span class="font-bold text-slate-800">
+                  {{ tourSeleccionado.salida }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Incluye -->
+            <div class="mb-8">
+              <h3 class="text-lg font-bold text-slate-900 mb-4">
+                ¿Qué incluye?
+              </h3>
+
+              <ul class="space-y-3">
+                <li v-for="item in tourSeleccionado.incluye"
+                    :key="item"
+                    class="flex items-start gap-3 text-slate-600">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-check text-xs"></i>
+                  </span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- No incluye -->
+            <div class="mb-8">
+              <h3 class="text-lg font-bold text-slate-900 mb-4">
+                Ten en cuenta
+              </h3>
+
+              <ul class="space-y-3">
+                <li v-for="item in tourSeleccionado.noIncluye"
+                    :key="item"
+                    class="flex items-start gap-3 text-slate-500">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-info text-xs"></i>
+                  </span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Precio -->
+            <div class="bg-slate-50 rounded-2xl p-5 mb-6">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <span class="block text-xs font-medium text-slate-400 uppercase tracking-wider">
+                    Adulto
+                  </span>
+                  <span class="text-2xl font-extrabold text-emerald-800">
+                    ${{ formatearPrecio(tourSeleccionado.precioAdulto) }}
+                  </span>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-medium text-slate-400 uppercase tracking-wider">
+                    Niño
+                  </span>
+                  <span class="text-2xl font-extrabold text-amber-600">
+                    ${{ formatearPrecio(tourSeleccionado.precioNino) }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a :href="generarLinkWhatsapp(tourSeleccionado.titulo)"
+                 target="_blank"
+                 class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl text-center transition flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                Reservar por WhatsApp
+              </a>
+
+              <button @click="irContacto"
+                      class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-5 rounded-xl transition">
+                Solicitar información
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VISTA: INICIO
+       ========================================================= -->
+  <main v-else-if="vistaActual === 'inicio'">
+
+    <!-- Hero -->
+    <section class="relative bg-slate-900 text-white min-h-[480px] flex items-center justify-center overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1583531352515-8884af319dc1?q=80&w=1600&auto=format&fit=crop"
+        alt="Cartagena de Indias"
+        class="absolute inset-0 w-full h-full object-cover opacity-45">
+
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-slate-900/30"></div>
+
+      <div class="relative max-w-4xl mx-auto text-center px-4 py-16">
+        <span class="inline-block bg-amber-500/20 backdrop-blur-md text-amber-300 font-semibold text-xs tracking-widest uppercase px-4 py-1.5 rounded-full mb-4 border border-amber-500/30">
+          Caribe Colombiano
+        </span>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+          Vive una experiencia inolvidable en Cartagena
+        </h1>
+
+        <p class="text-lg md:text-xl text-slate-200 mb-8 max-w-2xl mx-auto font-light">
+          Pasadías en islas paradisíacas, yates de lujo y la historia fascinante de la Ciudad Amurallada.
+        </p>
+
+        <button @click="irTours"
+                class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-8 py-4 rounded-full shadow-lg transition">
+          <span>Explorar Tours</span>
+          <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Información -->
+    <section class="max-w-4xl mx-auto px-4 py-12 text-center">
+      <div class="bg-amber-50 border border-amber-200/60 rounded-3xl p-8 md:p-10 shadow-sm">
+        <i class="fa-solid fa-quote-left text-amber-300 text-4xl mb-4"></i>
+
+        <p class="text-slate-700 text-base md:text-lg leading-relaxed">
+          Descubre los alrededores de Cartagena y vive un día inolvidable:
+          playas, islas, historia, gastronomía y experiencias sobre el mar Caribe.
+        </p>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="tours"
+             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-16">
+
+      <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-10">
+
+        <button @click="categoriaSeleccionada = 'todos'"
+                :class="claseCategoria('todos')">
+          Todos los Tours
+        </button>
+
+        <button v-for="cat in categorias"
+                :key="cat.id"
+                @click="categoriaSeleccionada = cat.id"
+                :class="claseCategoria(cat.id)"
+                class="flex items-center gap-2">
+          <i :class="cat.icono"></i>
+          <span>{{ cat.nombre }}</span>
+        </button>
+      </div>
+
+      <!-- Tarjetas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <article v-for="tour in toursFiltrados"
+                 :key="tour.id"
+                 @click="verDetalle(tour)"
+                 class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col group cursor-pointer">
+
+          <div class="relative h-60 overflow-hidden">
+            <img :src="tour.imagen"
+                 :alt="tour.titulo"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+
+            <span class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md text-white text-xs font-medium px-3 py-1 rounded-full border border-white/20">
+              {{ obtenerNombreCategoria(tour.categoriaId) }}
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-700 transition">
+                {{ tour.titulo }}
+              </h3>
+
+              <p class="text-slate-500 text-sm mb-6 line-clamp-2">
+                {{ tour.descripcion }}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+
+              <div class="grid grid-cols-2 gap-2 mb-5 bg-slate-50 p-3 rounded-xl">
+                <div>
+                  <span class="block text-xs font-medium text-slate-400 uppercase tracking-wider">
+                    Adulto
+                  </span>
+                  <span class="text-lg font-extrabold text-emerald-800">
+                    ${{ formatearPrecio(tour.precioAdulto) }}
+                  </span>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-medium text-slate-400 uppercase tracking-wider">
+                    Niño
+                  </span>
+                  <span class="text-lg font-extrabold text-amber-600">
+                    ${{ formatearPrecio(tour.precioNino) }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+
+                <a :href="generarLinkWhatsapp(tour.titulo)"
+                   target="_blank"
+                   @click.stop
+                   class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-center text-sm transition flex items-center justify-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  Reservar
+                </a>
+
+                <button @click.stop="verDetalle(tour)"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2.5 px-4 rounded-xl text-sm transition">
+                  <i class="fa-solid fa-eye"></i>
+                  <span class="hidden sm:inline ml-1">Ver</span>
+                </button>
+
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="bg-white border-t border-slate-200 py-16">
+      <div class="max-w-5xl mx-auto px-4">
+
+        <div class="text-center mb-10">
+          <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">
+            ¿Tienes preguntas?
+          </span>
+
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">
+            Contáctanos
+          </h2>
+
+          <p class="text-slate-500 mt-3 max-w-2xl mx-auto">
+            Déjanos tus datos y cuéntanos qué experiencia estás buscando.
+          </p>
+        </div>
+
+        <form @submit.prevent="enviarFormulario"
+              class="bg-slate-50 rounded-3xl p-6 md:p-10 shadow-sm border border-slate-100">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                Nombre
+              </label>
+              <input v-model="formulario.nombre"
+                     required
+                     type="text"
+                     placeholder="Tu nombre"
+                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                Teléfono
+              </label>
+              <input v-model="formulario.telefono"
+                     required
+                     type="tel"
+                     placeholder="300 000 0000"
+                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                Correo electrónico
+              </label>
+              <input v-model="formulario.email"
+                     required
+                     type="email"
+                     placeholder="correo@ejemplo.com"
+                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                Tour de interés
+              </label>
+
+              <select v-model="formulario.tour"
+                      class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">Selecciona un tour</option>
+                <option v-for="tour in tours"
+                        :key="tour.id"
+                        :value="tour.titulo">
+                  {{ tour.titulo }}
+                </option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                Mensaje
+              </label>
+
+              <textarea v-model="formulario.mensaje"
+                        required
+                        rows="5"
+                        placeholder="Cuéntanos qué necesitas..."
+                        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
+            </div>
+
+          </div>
+
+          <button type="submit"
+                  class="mt-6 w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl transition">
+            <i class="fa-solid fa-paper-plane mr-2"></i>
+            Enviar consulta
+          </button>
+
+          <p v-if="mensajeFormulario"
+             class="mt-4 text-emerald-700 font-medium">
+            {{ mensajeFormulario }}
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center text-sm">
+    <p>© 2026 Cartagena Tours. Todos los derechos reservados.</p>
+  </footer>
+
+</div>
+
+<script>
+const { createApp, ref, computed } = Vue;
+
+createApp({
+  setup() {
+
+    // =========================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================
+    const vistaActual = ref('inicio');
+    const tourSeleccionado = ref(null);
+
+    const isDropdownOpen = ref(false);
+    const isMobileMenuOpen = ref(false);
+    const categoriaSeleccionada = ref('todos');
+
+    const mensajeFormulario = ref('');
+
+    const formulario = ref({
+      nombre: '',
+      telefono: '',
+      email: '',
+      tour: '',
+      mensaje: ''
+    });
+
+    // =========================================================
+    // CATEGORÍAS
+    // =========================================================
+    const categorias = ref([
+      {
+        id: 'baru',
+        nombre: 'Isla Barú',
+        icono: 'fa-solid fa-umbrella-beach'
+      },
+      {
+        id: 'rosario',
+        nombre: 'Islas del Rosario',
+        icono: 'fa-solid fa-fish'
+      },
+      {
+        id: 'ciudad',
+        nombre: 'Ciudad',
+        icono: 'fa-solid fa-landmark'
+      },
+      {
+        id: 'lujo',
+        nombre: 'Tours de Lujo',
+        icono: 'fa-solid fa-ship'
+      }
+    ]);
+
+    // =========================================================
+    // TOURS
+    // Se agregaron los datos necesarios para la vista detalle.
+    // =========================================================
+    const tours = ref([
+      {
+        id: 1,
+        categoriaId: 'baru',
+        titulo: 'Pasadía VIP Playa Blanca & Playa Tranquila',
+        descripcion: 'Transporte en aire acondicionado, almuerzo típico, cama de playa y atardecer caribeño.',
+        precioAdulto: 140000,
+        precioNino: 110000,
+        duracion: 'Todo el día',
+        salida: 'Cartagena',
+        incluye: [
+          'Transporte climatizado',
+          'Almuerzo típico',
+          'Cama de playa',
+          'Tiempo libre en Playa Blanca',
+          'Atardecer caribeño'
+        ],
+        noIncluye: [
+          'Consumos adicionales',
+          'Actividades acuáticas no especificadas'
+        ],
+        imagen: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop'
+      },
+      {
+        id: 2,
+        categoriaId: 'rosario',
+        titulo: 'Tour 5 Islas en Lancha Rápida + Snorkel',
+        descripcion: 'Recorrido por la bahía, actividad de snorkel con fotos acuáticas e ingreso a club de playa privado.',
+        precioAdulto: 280000,
+        precioNino: 230000,
+        duracion: '8 horas',
+        salida: 'Muelle de Cartagena',
+        incluye: [
+          'Lancha rápida',
+          'Recorrido por 5 islas',
+          'Actividad de snorkel',
+          'Ingreso a club de playa',
+          'Acompañamiento durante el recorrido'
+        ],
+        noIncluye: [
+          'Consumos personales',
+          'Servicios no mencionados'
+        ],
+        imagen: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop'
+      },
+      {
+        id: 3,
+        categoriaId: 'ciudad',
+        titulo: 'City Tour Histórico & Castillo San Felipe',
+        descripcion: 'Recorrido guiado en bus climatizado por el centro histórico, las murallas y las botas viejas.',
+        precioAdulto: 90000,
+        precioNino: 70000,
+        duracion: '4 horas',
+        salida: 'Centro de Cartagena',
+        incluye: [
+          'Bus climatizado',
+          'Guía turístico',
+          'Recorrido por el centro histórico',
+          'Recorrido por las murallas',
+          'Visita exterior al Castillo San Felipe'
+        ],
+        noIncluye: [
+          'Entradas no especificadas',
+          'Alimentación'
+        ],
+        imagen: 'https://images.unsplash.com/photo-1583531352515-8884af319dc1?q=80&w=800&auto=format&fit=crop'
+      },
+      {
+        id: 4,
+        categoriaId: 'lujo',
+        titulo: 'Alquiler de Yate Privado 38FT a Islas',
+        descripcion: 'Capacidad para 12 personas, capitán, marinero, combustible, sonido Bluetooth y cava con hielo.',
+        precioAdulto: 3500000,
+        precioNino: 3500000,
+        duracion: '8 horas',
+        salida: 'Muelle privado',
+        incluye: [
+          'Yate privado 38FT',
+          'Capitán',
+          'Marinero',
+          'Combustible',
+          'Sonido Bluetooth',
+          'Cava con hielo'
+        ],
+        noIncluye: [
+          'Alimentos y bebidas no contratados',
+          'Servicios adicionales'
+        ],
+        imagen: 'https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?q=80&w=800&auto=format&fit=crop'
+      },
+      {
+        id: 5,
+        categoriaId: 'ciudad',
+        titulo: 'Atardecer en Catamarán por la Bahía',
+        descripcion: 'Navegación de 2 horas al atardecer con copa de vino de bienvenida y show de luces.',
+        precioAdulto: 110000,
+        precioNino: 85000,
+        duracion: '2 horas',
+        salida: 'Bahía de Cartagena',
+        incluye: [
+          'Navegación en catamarán',
+          '2 horas de recorrido',
+          'Copa de bienvenida',
+          'Show de luces',
+          'Vista panorámica de Cartagena'
+        ],
+        noIncluye: [
+          'Consumos adicionales',
+          'Transporte terrestre'
+        ],
+        imagen: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop'
+      },
+      {
+        id: 6,
+        categoriaId: 'rosario',
+        titulo: 'Pasadía Resort Bora Bora Island',
+        descripcion: 'Ambiente exclusivo para adultos, cóctel de bienvenida, cama de playa y almuerzo gourmet.',
+        precioAdulto: 320000,
+        precioNino: 280000,
+        duracion: 'Todo el día',
+        salida: 'Muelle de Cartagena',
+        incluye: [
+          'Transporte marítimo',
+          'Ingreso al resort',
+          'Cóctel de bienvenida',
+          'Cama de playa',
+          'Almuerzo gourmet'
+        ],
+        noIncluye: [
+          'Consumos adicionales',
+          'Servicios adicionales del resort'
+        ],
+        imagen: 'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?q=80&w=800&auto=format&fit=crop'
+      }
+    ]);
+
+    // =========================================================
+    // COMPUTED
+    // =========================================================
+    const toursFiltrados = computed(() => {
+      if (categoriaSeleccionada.value === 'todos') {
+        return tours.value;
+      }
+
+      return tours.value.filter(
+        tour => tour.categoriaId === categoriaSeleccionada.value
+      );
+    });
+
+    // =========================================================
+    // NAVEGACIÓN ENTRE "VISTAS"
+    // =========================================================
+    const verDetalle = (tour) => {
+      tourSeleccionado.value = tour;
+      vistaActual.value = 'detalle';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const volverTours = () => {
+      tourSeleccionado.value = null;
+      vistaActual.value = 'inicio';
+
+      setTimeout(() => {
+        document.getElementById('tours')?.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 50);
+    };
+
+    const irInicio = () => {
+      vistaActual.value = 'inicio';
+      tourSeleccionado.value = null;
+      isMobileMenuOpen.value = false;
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    };
+
+    const irTours = () => {
+      vistaActual.value = 'inicio';
+
+      setTimeout(() => {
+        document.getElementById('tours')?.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 50);
+    };
+
+    const irContacto = () => {
+      vistaActual.value = 'inicio';
+      isMobileMenuOpen.value = false;
+
+      setTimeout(() => {
+        document.getElementById('contacto')?.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 50);
+    };
+
+    const filtrarCategoria = (categoriaId) => {
+      categoriaSeleccionada.value = categoriaId;
+      vistaActual.value = 'inicio';
+      isDropdownOpen.value = false;
+      isMobileMenuOpen.value = false;
+
+      setTimeout(() => {
+        document.getElementById('tours')?.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 50);
+    };
+
+    // =========================================================
+    // UTILIDADES
+    // =========================================================
+    const obtenerNombreCategoria = (catId) => {
+      const cat = categorias.value.find(c => c.id === catId);
+      return cat ? cat.nombre : '';
+    };
+
+    const formatearPrecio = (valor) => {
+      return new Intl.NumberFormat('es-CO').format(valor);
+    };
+
+    const generarLinkWhatsapp = (tituloTour) => {
+      const mensaje = encodeURIComponent(
+        `¡Hola! Quisiera obtener información y consultar disponibilidad sobre: ${tituloTour}`
+      );
+
+      return `https://wa.me/573000000000?text=${mensaje}`;
+    };
+
+    const claseCategoria = (id) => {
+      return [
+        'px-5 py-2.5 rounded-full text-sm font-semibold transition border',
+        categoriaSeleccionada.value === id
+          ? 'bg-emerald-700 text-white border-emerald-700 shadow-md shadow-emerald-700/20'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+      ];
+    };
+
+    // =========================================================
+    // FORMULARIO DE CONTACTO
+    // =========================================================
+    const enviarFormulario = () => {
+      // En este prototipo no existe todavía un backend.
+      // Por ahora mostramos confirmación y limpiamos el formulario.
+      mensajeFormulario.value =
+        '¡Gracias! Hemos recibido tu consulta. Un asesor se pondrá en contacto contigo.';
+
+      formulario.value = {
+        nombre: '',
+        telefono: '',
+        email: '',
+        tour: '',
+        mensaje: ''
+      };
+    };
+
+    return {
+      vistaActual,
+      tourSeleccionado,
+
+      isDropdownOpen,
+      isMobileMenuOpen,
+      categoriaSeleccionada,
+
+      categorias,
+      tours,
+      toursFiltrados,
+
+      formulario,
+      mensajeFormulario,
+
+      verDetalle,
+      volverTours,
+      irInicio,
+      irTours,
+      irContacto,
+      filtrarCategoria,
+
+      obtenerNombreCategoria,
+      formatearPrecio,
+      generarLinkWhatsapp,
+      claseCategoria,
+      enviarFormulario
+    };
+  }
+}).mount('#app');
+</script>
+
+</body>
+</html>
