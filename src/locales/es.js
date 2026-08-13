@@ -1,0 +1,11 @@
+export default {
+  nav: { home: 'Inicio', tours: 'Tours', contact: 'Contacto', whatsapp: 'WhatsApp', menu: 'Menú', language: 'Idioma' },
+  hero: { eyebrow: 'Caribe colombiano', title: 'Una experiencia inolvidable en Cartagena', text: 'Islas, historia y mar Caribe. Encuentra el tour ideal y cotiza con un asesor.', action: 'Explorar tours' },
+  catalog: { eyebrow: 'Experiencias', title: 'Tours para cada plan', text: 'Precios por persona en pesos colombianos. Confirma disponibilidad antes de reservar.', all: 'Todos', adult: 'Adulto', child: 'Niño', quote: 'Cotizar', detail: 'Ver detalle' },
+  contact: { eyebrow: 'Hablemos', title: 'Planea tu próxima experiencia', text: 'Cuéntanos qué buscas y un asesor te contactará.', name: 'Nombre', phone: 'Teléfono', email: 'Correo electrónico', tour: 'Tour de interés', unknownTour: 'Aún no lo sé', message: 'Mensaje', placeholder: 'Fechas, número de viajeros o dudas', sending: 'Enviando…', send: 'Enviar consulta', successTitle: '¡Recibimos tu consulta!', successText: 'Un asesor se pondrá en contacto contigo. También puedes continuar ahora por WhatsApp.', continueWhatsapp: 'Continuar por WhatsApp', error: 'No pudimos enviar tu consulta. Inténtalo de nuevo o escríbenos por WhatsApp.' },
+  detail: { back: '← Volver a los tours', availability: 'Consultar disponibilidad', about: 'Sobre esta experiencia', duration: 'Duración', departure: 'Salida', itinerary: 'Itinerario general', includes: 'Incluye', excludes: 'No incluye', recommendations: 'Recomendaciones', tips: 'Consejos para el tour', conditions: 'Condiciones importantes', pickup: 'Punto de recogida', showMap: 'Ver mapa', directions: 'Abrir ruta en Google Maps ↗', beforeBooking: 'Antes de reservar', exceptions: 'Excepciones' },
+  cookie: { title: 'Tu privacidad', text: 'El mapa de Google se carga solo cuando lo solicitas. Usamos cookies analíticas únicamente si las aceptas.', policy: 'política de cookies', reject: 'Rechazar', accept: 'Aceptar analítica' },
+  legal: { privacy: 'Privacidad', cookies: 'Cookies', terms: 'Términos' },
+  notFound: { eyebrow: 'Error 404', title: 'No encontramos esta experiencia', text: 'Puede que el enlace haya cambiado o el tour ya no esté disponible.', action: 'Ver todos los tours' },
+  whatsapp: '¡Hola! Quisiera información y disponibilidad sobre:'
+};

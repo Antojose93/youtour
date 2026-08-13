@@ -1,3 +1,4 @@
-/privacy /privacy.html 200
-/cookies /cookies.html 200
-/terms /terms.html 200
+/privacy /es/privacy 301
+/cookies /es/cookies 301
+/terms /es/terms 301
+/* /index.html 200

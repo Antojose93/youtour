@@ -1,139 +1,74 @@
 export const business = {
-  name: "Cartagena Tours",
-  whatsapp: "573000000000", // Reemplazar antes de publicar.
-  email: "hola@REPLACE_WITH_DOMAIN", // Reemplazar antes de publicar.
-  gaMeasurementId: "", // Añadir el ID de GA4 para activar medición tras consentimiento.
+  name: 'Cartagena Tours',
+  whatsapp: '573000000000', // Reemplazar antes de publicar.
+  email: 'hola@REPLACE_WITH_DOMAIN',
+  gaMeasurementId: ''
 };
 
 export const categories = [
-  { id: "baru", name: "Isla Barú" },
-  { id: "rosario", name: "Islas del Rosario" },
-  { id: "ciudad", name: "Ciudad" },
-  { id: "lujo", name: "Tours de lujo" },
+  { id: 'baru', name: 'Isla Barú' },
+  { id: 'rosario', name: 'Islas del Rosario' },
+  { id: 'ciudad', name: 'Ciudad' },
+  { id: 'lujo', name: 'Tours de lujo' }
 ];
+
+const cartagenaPickup = {
+  name: 'Muelle de los Pegasos',
+  address: 'Muelle de los Pegasos, Centro, Cartagena de Indias',
+  instructions: 'Preséntate 30 minutos antes. Un asesor confirmará el punto exacto y el contacto operativo el día anterior.',
+  embedUrl: 'https://www.google.com/maps?q=Muelle+de+los+Pegasos,+Cartagena&output=embed',
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Muelle+de+los+Pegasos,+Cartagena'
+};
 
 export const tours = [
   {
-    id: "playa-blanca",
-    category: "baru",
-    title: "Pasadía VIP Playa Blanca & Playa Tranquila",
-    description:
-      "Transporte climatizado, almuerzo típico, cama de playa y atardecer caribeño.",
-    adultPrice: 140000,
-    childPrice: 110000,
-    duration: "Todo el día",
-    departure: "Cartagena",
-    includes: [
-      "Transporte climatizado",
-      "Almuerzo típico",
-      "Cama de playa",
-      "Tiempo libre en Playa Blanca",
-    ],
-    excludes: [
-      "Consumos adicionales",
-      "Actividades acuáticas no especificadas",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
+    id: 'playa-blanca', slug: 'playa-blanca-vip', category: 'baru', title: 'Pasadía VIP Playa Blanca & Playa Tranquila',
+    description: 'Transporte climatizado, almuerzo típico, cama de playa y atardecer caribeño.',
+    longDescription: 'Escápate a las aguas cálidas de Barú en una experiencia de día completo pensada para descansar, disfrutar del paisaje y conocer Playa Blanca y Playa Tranquila.',
+    adultPrice: 140000, childPrice: 110000, duration: 'Todo el día', departure: 'Cartagena',
+    itinerary: ['Encuentro y salida desde Cartagena', 'Traslado hacia Barú', 'Tiempo libre en Playa Blanca y Playa Tranquila', 'Almuerzo y regreso a Cartagena'],
+    includes: ['Transporte climatizado', 'Almuerzo típico', 'Cama de playa', 'Tiempo libre en Playa Blanca', 'Atardecer caribeño'],
+    excludes: ['Consumos adicionales', 'Actividades acuáticas no especificadas'],
+    recommendations: ['Ideal para viajeros que buscan playa y descanso', 'Apto para familias, parejas y grupos'],
+    tips: ['Lleva efectivo para compras opcionales', 'Usa protector solar biodegradable', 'Confirma tu hora de regreso con el asesor'],
+    conditions: ['La operación puede ajustarse por condiciones climáticas', 'El itinerario final se confirma antes de la salida'], pickup: cartagenaPickup,
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop'
   },
   {
-    id: "cinco-islas",
-    category: "rosario",
-    title: "Tour 5 Islas en Lancha Rápida + Snorkel",
-    description:
-      "Recorrido por la bahía, snorkel e ingreso a club de playa privado.",
-    adultPrice: 280000,
-    childPrice: 230000,
-    duration: "8 horas",
-    departure: "Muelle de Cartagena",
-    includes: [
-      "Lancha rápida",
-      "Recorrido por 5 islas",
-      "Actividad de snorkel",
-      "Ingreso a club de playa",
-    ],
-    excludes: ["Consumos personales", "Servicios no mencionados"],
-    image:
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1200&auto=format&fit=crop",
+    id: 'cinco-islas', slug: 'cinco-islas-snorkel', category: 'rosario', title: 'Tour 5 Islas en Lancha Rápida + Snorkel',
+    description: 'Recorrido por la bahía, snorkel e ingreso a club de playa privado.', longDescription: 'Navega por las Islas del Rosario y disfruta una jornada activa con paradas de playa, paisajes caribeños y una experiencia de snorkel.',
+    adultPrice: 280000, childPrice: 230000, duration: '8 horas', departure: 'Muelle de Cartagena', itinerary: ['Registro en muelle', 'Navegación por las islas', 'Parada de snorkel', 'Club de playa y retorno'],
+    includes: ['Lancha rápida', 'Recorrido por 5 islas', 'Actividad de snorkel', 'Ingreso a club de playa'], excludes: ['Consumos personales', 'Servicios no mencionados'], recommendations: ['Recomendado para quienes desean conocer varias islas en un día'], tips: ['Lleva ropa de cambio y toalla', 'Sigue siempre las indicaciones del guía', 'Evita llevar objetos que no resistan salpicaduras'], conditions: ['La actividad de snorkel depende de las condiciones del mar', 'Menores deben ir acompañados por un adulto'], pickup: cartagenaPickup,
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1200&auto=format&fit=crop'
   },
   {
-    id: "city-tour",
-    category: "ciudad",
-    title: "City Tour Histórico & Castillo San Felipe",
-    description:
-      "Recorrido guiado por el centro histórico, las murallas y lugares emblemáticos.",
-    adultPrice: 90000,
-    childPrice: 70000,
-    duration: "4 horas",
-    departure: "Centro de Cartagena",
-    includes: [
-      "Bus climatizado",
-      "Guía turístico",
-      "Centro histórico",
-      "Murallas",
-    ],
-    excludes: ["Entradas no especificadas", "Alimentación"],
-    image:
-      "https://images.unsplash.com/photo-1583531352515-8884af319dc1?q=80&w=1200&auto=format&fit=crop",
+    id: 'city-tour', slug: 'city-tour-historico', category: 'ciudad', title: 'City Tour Histórico & Castillo San Felipe',
+    description: 'Recorrido guiado por el centro histórico, las murallas y lugares emblemáticos.', longDescription: 'Conoce los lugares más representativos de Cartagena junto a un guía que te acercará a su historia, arquitectura y cultura.', adultPrice: 90000, childPrice: 70000, duration: '4 horas', departure: 'Centro de Cartagena', itinerary: ['Encuentro en el centro', 'Recorrido panorámico', 'Visita a murallas y lugares emblemáticos', 'Finalización en el centro histórico'],
+    includes: ['Bus climatizado', 'Guía turístico', 'Centro histórico', 'Murallas'], excludes: ['Entradas no especificadas', 'Alimentación'], recommendations: ['Ideal como primera experiencia en la ciudad'], tips: ['Usa calzado cómodo', 'Lleva agua y sombrero', 'Consulta si deseas incluir entradas al Castillo'], conditions: ['El recorrido puede variar por cierres viales o eventos de ciudad'], pickup: { ...cartagenaPickup, name: 'Torre del Reloj', address: 'Plaza de los Coches, Centro, Cartagena de Indias', embedUrl: 'https://www.google.com/maps?q=Torre+del+Reloj,+Cartagena&output=embed', directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Torre+del+Reloj,+Cartagena' },
+    image: 'https://images.unsplash.com/photo-1583531352515-8884af319dc1?q=80&w=1200&auto=format&fit=crop'
   },
   {
-    id: "yate-privado",
-    category: "lujo",
-    title: "Alquiler de Yate Privado 38FT a Islas",
-    description:
-      "Yate para hasta 12 personas con capitán, marinero, combustible y sonido Bluetooth.",
-    adultPrice: 3500000,
-    childPrice: 3500000,
-    duration: "8 horas",
-    departure: "Muelle privado",
-    includes: [
-      "Yate privado 38FT",
-      "Capitán y marinero",
-      "Combustible",
-      "Sonido Bluetooth",
-      "Cava con hielo",
-    ],
-    excludes: ["Alimentos y bebidas no contratados", "Servicios adicionales"],
-    image:
-      "https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?q=80&w=1200&auto=format&fit=crop",
+    id: 'yate-privado', slug: 'yate-privado-38ft', category: 'lujo', title: 'Alquiler de Yate Privado 38FT a Islas', description: 'Yate para hasta 12 personas con capitán, marinero, combustible y sonido Bluetooth.', longDescription: 'Disfruta una salida privada por las islas con flexibilidad para diseñar la experiencia junto con tu grupo y el capitán.', adultPrice: 3500000, childPrice: 3500000, duration: '8 horas', departure: 'Muelle privado', itinerary: ['Encuentro en muelle', 'Embarque y navegación privada', 'Paradas acordadas con el capitán', 'Regreso al muelle'], includes: ['Yate privado 38FT', 'Capitán y marinero', 'Combustible', 'Sonido Bluetooth', 'Cava con hielo'], excludes: ['Alimentos y bebidas no contratados', 'Servicios adicionales'], recommendations: ['Perfecto para celebraciones y grupos privados'], tips: ['Reserva con anticipación', 'Define el número de pasajeros antes de cotizar', 'Lleva tus bebidas y alimentos si no contrataste catering'], conditions: ['Capacidad máxima de 12 personas', 'La ruta depende de condiciones marítimas y autorización del capitán'], pickup: { ...cartagenaPickup, name: 'Muelle La Bodeguita', address: 'Muelle La Bodeguita, Cartagena', embedUrl: 'https://www.google.com/maps?q=Muelle+La+Bodeguita,+Cartagena&output=embed', directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Muelle+La+Bodeguita,+Cartagena' }, image: 'https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?q=80&w=1200&auto=format&fit=crop'
   },
   {
-    id: "catamaran",
-    category: "ciudad",
-    title: "Atardecer en Catamarán por la Bahía",
-    description:
-      "Navegación de dos horas al atardecer con copa de bienvenida y vistas de Cartagena.",
-    adultPrice: 110000,
-    childPrice: 85000,
-    duration: "2 horas",
-    departure: "Bahía de Cartagena",
-    includes: [
-      "Navegación en catamarán",
-      "Copa de bienvenida",
-      "Vista panorámica",
-    ],
-    excludes: ["Consumos adicionales", "Transporte terrestre"],
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop",
+    id: 'catamaran', slug: 'atardecer-catamaran', category: 'ciudad', title: 'Atardecer en Catamarán por la Bahía', description: 'Navegación de dos horas al atardecer con copa de bienvenida y vistas de Cartagena.', longDescription: 'Una experiencia tranquila para ver cómo cambia la ciudad al caer el sol mientras navegas por su bahía.', adultPrice: 110000, childPrice: 85000, duration: '2 horas', departure: 'Bahía de Cartagena', itinerary: ['Registro en muelle', 'Embarque', 'Navegación al atardecer', 'Retorno al muelle'], includes: ['Navegación en catamarán', 'Copa de bienvenida', 'Vista panorámica'], excludes: ['Consumos adicionales', 'Transporte terrestre'], recommendations: ['Recomendado para parejas y planes de tarde'], tips: ['Llega con tiempo al muelle', 'Lleva una chaqueta ligera para el regreso'], conditions: ['El horario exacto cambia según la puesta de sol'], pickup: cartagenaPickup, image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop'
   },
   {
-    id: "bora-bora",
-    category: "rosario",
-    title: "Pasadía Resort Bora Bora Island",
-    description:
-      "Experiencia de playa con cóctel de bienvenida, cama de playa y almuerzo gourmet.",
-    adultPrice: 320000,
-    childPrice: 280000,
-    duration: "Todo el día",
-    departure: "Muelle de Cartagena",
-    includes: [
-      "Transporte marítimo",
-      "Ingreso al resort",
-      "Cóctel de bienvenida",
-      "Almuerzo gourmet",
-    ],
-    excludes: ["Consumos adicionales", "Servicios del resort"],
-    image:
-      "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?q=80&w=1200&auto=format&fit=crop",
-  },
+    id: 'bora-bora', slug: 'bora-bora-island', category: 'rosario', title: 'Pasadía Resort Bora Bora Island', description: 'Experiencia de playa con cóctel de bienvenida, cama de playa y almuerzo gourmet.', longDescription: 'Vive un día de descanso en un ambiente de playa exclusivo, con servicio de bienvenida y espacios para desconectarte.', adultPrice: 320000, childPrice: 280000, duration: 'Todo el día', departure: 'Muelle de Cartagena', itinerary: ['Registro y embarque', 'Traslado marítimo', 'Tiempo libre en resort', 'Regreso a Cartagena'], includes: ['Transporte marítimo', 'Ingreso al resort', 'Cóctel de bienvenida', 'Cama de playa', 'Almuerzo gourmet'], excludes: ['Consumos adicionales', 'Servicios del resort'], recommendations: ['Ideal para una jornada de descanso con servicio de playa'], tips: ['Consulta las condiciones de edad y acceso del resort', 'Lleva traje de baño y protector solar'], conditions: ['Los servicios adicionales se pagan directamente en el resort'], pickup: cartagenaPickup, image: 'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?q=80&w=1200&auto=format&fit=crop'
+  }
 ];
+
+const englishCategories = { baru: 'Barú Island', rosario: 'Rosario Islands', ciudad: 'City', lujo: 'Luxury tours' };
+const englishTours = {
+  'playa-blanca': { title: 'VIP Playa Blanca & Playa Tranquila Day Trip', description: 'Air-conditioned transport, local lunch, beach bed and a Caribbean sunset.', longDescription: 'Escape to the warm waters of Barú on a full-day experience designed for relaxing and enjoying Playa Blanca and Playa Tranquila.', duration: 'Full day', departure: 'Cartagena', itinerary: ['Meet and depart from Cartagena', 'Transfer to Barú', 'Free time at Playa Blanca and Playa Tranquila', 'Lunch and return to Cartagena'], includes: ['Air-conditioned transport', 'Local lunch', 'Beach bed', 'Free time at Playa Blanca', 'Caribbean sunset'], excludes: ['Additional purchases', 'Unspecified water activities'], recommendations: ['Ideal for travelers looking for beach time and relaxation', 'Suitable for families, couples and groups'], tips: ['Bring cash for optional purchases', 'Use biodegradable sunscreen', 'Confirm your return time with your advisor'], conditions: ['Operations may change due to weather', 'The final itinerary is confirmed before departure'], pickup: { name: 'Muelle de los Pegasos Pier', address: 'Muelle de los Pegasos, Historic Center, Cartagena', instructions: 'Arrive 30 minutes early. An advisor will confirm the exact point and operational contact the day before.' } },
+  'cinco-islas': { title: '5 Islands Speedboat Tour + Snorkeling', description: 'Bay cruise, snorkeling and entry to a private beach club.', longDescription: 'Sail around the Rosario Islands on an active day with beach stops, Caribbean views and a snorkeling experience.', duration: '8 hours', departure: 'Cartagena pier', itinerary: ['Pier check-in', 'Island cruise', 'Snorkeling stop', 'Beach club and return'], includes: ['Speedboat', '5-island tour', 'Snorkeling activity', 'Beach club entry'], excludes: ['Personal purchases', 'Services not listed'], recommendations: ['Recommended for travelers who want to visit several islands in one day'], tips: ['Bring a change of clothes and a towel', 'Always follow the guide’s instructions', 'Avoid bringing items that cannot get splashed'], conditions: ['Snorkeling depends on sea conditions', 'Children must be accompanied by an adult'], pickup: { name: 'Muelle de los Pegasos Pier', address: 'Muelle de los Pegasos, Historic Center, Cartagena', instructions: 'Arrive 30 minutes early. An advisor will confirm the exact point and operational contact the day before.' } },
+  'city-tour': { title: 'Historic City Tour & San Felipe Castle', description: 'Guided tour through the historic center, city walls and landmarks.', longDescription: 'Explore Cartagena’s most representative places with a guide who will introduce its history, architecture and culture.', duration: '4 hours', departure: 'Cartagena Historic Center', itinerary: ['Meet in the historic center', 'Panoramic tour', 'City walls and landmarks', 'Finish in the historic center'], includes: ['Air-conditioned bus', 'Tour guide', 'Historic center', 'City walls'], excludes: ['Unspecified entrance fees', 'Food and drinks'], recommendations: ['Ideal as a first experience in the city'], tips: ['Wear comfortable shoes', 'Bring water and a hat', 'Ask if you would like to include castle entry'], conditions: ['The route may vary due to road closures or city events'], pickup: { name: 'Clock Tower', address: 'Plaza de los Coches, Historic Center, Cartagena', instructions: 'Arrive 30 minutes early. An advisor will confirm the exact point and operational contact the day before.' } },
+  'yate-privado': { title: 'Private 38FT Yacht Rental to the Islands', description: 'Yacht for up to 12 people with captain, crew, fuel and Bluetooth sound.', longDescription: 'Enjoy a private island outing with the flexibility to plan the experience with your group and captain.', duration: '8 hours', departure: 'Private pier', itinerary: ['Meet at the pier', 'Boarding and private sailing', 'Stops agreed with the captain', 'Return to the pier'], includes: ['Private 38FT yacht', 'Captain and crew member', 'Fuel', 'Bluetooth sound', 'Cooler with ice'], excludes: ['Food and drinks not arranged', 'Additional services'], recommendations: ['Perfect for celebrations and private groups'], tips: ['Book in advance', 'Define the number of passengers before requesting a quote', 'Bring food and beverages if catering is not arranged'], conditions: ['Maximum capacity is 12 people', 'Route depends on sea conditions and captain approval'], pickup: { name: 'La Bodeguita Pier', address: 'Muelle La Bodeguita, Cartagena', instructions: 'Arrive 30 minutes early. An advisor will confirm the exact point and operational contact the day before.' } },
+  catamaran: { title: 'Sunset Catamaran in Cartagena Bay', description: 'Two-hour sunset sailing with a welcome drink and Cartagena views.', longDescription: 'A peaceful experience to watch the city change at sunset while sailing around its bay.', duration: '2 hours', departure: 'Cartagena Bay', itinerary: ['Pier check-in', 'Boarding', 'Sunset sailing', 'Return to the pier'], includes: ['Catamaran sailing', 'Welcome drink', 'Panoramic views'], excludes: ['Additional purchases', 'Ground transportation'], recommendations: ['Recommended for couples and afternoon plans'], tips: ['Arrive at the pier on time', 'Bring a light jacket for the return'], conditions: ['Exact schedule changes according to sunset time'], pickup: { name: 'Muelle de los Pegasos Pier', address: 'Muelle de los Pegasos, Historic Center, Cartagena', instructions: 'Arrive 30 minutes early. An advisor will confirm the exact point and operational contact the day before.' } },
+  'bora-bora': { title: 'Bora Bora Island Resort Day Trip', description: 'Beach experience with welcome cocktail, beach bed and gourmet lunch.', longDescription: 'Spend a relaxing day in an exclusive beach setting with welcome service and space to disconnect.', duration: 'Full day', departure: 'Cartagena pier', itinerary: ['Check-in and boarding', 'Sea transfer', 'Free time at the resort', 'Return to Cartagena'], includes: ['Sea transfer', 'Resort entry', 'Welcome cocktail', 'Beach bed', 'Gourmet lunch'], excludes: ['Additional purchases', 'Resort services'], recommendations: ['Ideal for a relaxing beach day with attentive service'], tips: ['Ask about the resort’s age and entry requirements', 'Bring swimwear and sunscreen'], conditions: ['Additional services are paid directly at the resort'], pickup: { name: 'Muelle de los Pegasos Pier', address: 'Muelle de los Pegasos, Historic Center, Cartagena', instructions: 'Arrive 30 minutes early. An advisor will confirm the exact point and operational contact the day before.' } }
+};
+
+const localizeTour = (tour, locale = 'es') => locale === 'en' ? { ...tour, ...englishTours[tour.id], pickup: { ...tour.pickup, ...englishTours[tour.id].pickup } } : tour;
+export const getCategories = (locale = 'es') => categories.map((category) => ({ ...category, name: locale === 'en' ? englishCategories[category.id] : category.name }));
+export const getTours = (locale = 'es') => tours.map((tour) => localizeTour(tour, locale));
+export const getTourBySlug = (slug, locale = 'es') => { const tour = tours.find((item) => item.slug === slug); return tour ? localizeTour(tour, locale) : undefined; };

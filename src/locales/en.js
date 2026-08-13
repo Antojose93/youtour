@@ -1,0 +1,11 @@
+export default {
+  nav: { home: 'Home', tours: 'Tours', contact: 'Contact', whatsapp: 'WhatsApp', menu: 'Menu', language: 'Language' },
+  hero: { eyebrow: 'Colombian Caribbean', title: 'An unforgettable experience in Cartagena', text: 'Islands, history and the Caribbean Sea. Find your ideal tour and get a quote from an advisor.', action: 'Explore tours' },
+  catalog: { eyebrow: 'Experiences', title: 'Tours for every plan', text: 'Prices are per person in Colombian pesos. Confirm availability before booking.', all: 'All tours', adult: 'Adult', child: 'Child', quote: 'Get a quote', detail: 'View details' },
+  contact: { eyebrow: 'Let’s talk', title: 'Plan your next experience', text: 'Tell us what you are looking for and an advisor will contact you.', name: 'Name', phone: 'Phone', email: 'Email address', tour: 'Tour of interest', unknownTour: 'I am not sure yet', message: 'Message', placeholder: 'Dates, number of travelers or questions', sending: 'Sending…', send: 'Send inquiry', successTitle: 'We received your inquiry!', successText: 'An advisor will contact you. You can also continue on WhatsApp now.', continueWhatsapp: 'Continue on WhatsApp', error: 'We could not send your inquiry. Please try again or contact us on WhatsApp.' },
+  detail: { back: '← Back to tours', availability: 'Check availability', about: 'About this experience', duration: 'Duration', departure: 'Departure', itinerary: 'General itinerary', includes: 'What is included', excludes: 'Not included', recommendations: 'Recommendations', tips: 'Tour tips', conditions: 'Important conditions', pickup: 'Pick-up point', showMap: 'View map', directions: 'Open route in Google Maps ↗', beforeBooking: 'Before booking', exceptions: 'Exceptions' },
+  cookie: { title: 'Your privacy', text: 'The Google map only loads when you request it. We use analytics cookies only if you accept them.', policy: 'cookie policy', reject: 'Reject', accept: 'Accept analytics' },
+  legal: { privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms' },
+  notFound: { eyebrow: 'Error 404', title: 'We could not find this experience', text: 'The link may have changed or the tour may no longer be available.', action: 'View all tours' },
+  whatsapp: 'Hello! I would like information and availability for:'
+};
